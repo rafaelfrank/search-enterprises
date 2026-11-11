@@ -1,0 +1,28 @@
+{
+  "name": "search-enterprises",
+  "version": "1.0.0",
+  "description": "Trabalho final M3 Desenvolvimento Web",
+  "main": "index.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/rafaelfrank/search-enterprises.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/rafaelfrank/search-enterprises/issues"
+  },
+  "homepage": "https://github.com/rafaelfrank/search-enterprises#readme",
+  "dependencies": {
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "mongoose": "^9.12.1"
+  }
+}

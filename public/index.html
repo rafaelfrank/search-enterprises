@@ -1,0 +1,36 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Search Enterprises</title>
+</head>
+<body>
+
+    <h1>Search Enterprises</h1>
+
+    <p>Sistema de pesquisa de empresas e análise de presença online.</p>
+
+    <p id="status">Verificando servidor...</p>
+
+    <script>
+        async function verificarServidor() {
+            try {
+                const resposta = await fetch("/api/status");
+                const dados = await resposta.json();
+
+                document.getElementById("status").textContent =
+                    dados.mensagem;
+
+            } catch (erro) {
+                document.getElementById("status").textContent =
+                    "Erro ao conectar com o servidor.";
+            }
+        }
+
+        verificarServidor();
+    </script>
+
+</body>
+</html>
