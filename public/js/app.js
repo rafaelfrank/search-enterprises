@@ -48,6 +48,7 @@ async function pesquisarEmpresas() {
             card.innerHTML = `
                 <h3>${empresa.nome}</h3>
                 <p>${empresa.endereco}</p>
+                <p>Telefone: ${empresa.telefone || "Nao informado"}</p>
                 <p>${empresa.classificacao}</p>
                 <p>
                     ${empresa.site

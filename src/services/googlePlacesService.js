@@ -19,7 +19,8 @@ async function pesquisarEmpresas(textQuery) {
                 "places.id",
                 "places.displayName",
                 "places.formattedAddress",
-                "places.websiteUri"
+                "places.websiteUri",
+                "places.nationalPhoneNumber"
             ].join(",")
         },
         body: JSON.stringify({

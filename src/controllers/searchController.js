@@ -20,6 +20,7 @@ async function pesquisar(req, res) {
             placeId: lugar.id,
             nome: lugar.displayName?.text || "Nome nao informado",
             endereco: lugar.formattedAddress || "Endereco nao informado",
+            telefone: lugar.nationalPhoneNumber || null,
             site: lugar.websiteUri || null,
             classificacao: lugar.websiteUri
                 ? "Com site"
