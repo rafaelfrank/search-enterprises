@@ -19,20 +19,32 @@
         <h2>Pesquisar empresas</h2>
 
         <label for="categoria">Categoria:</label>
-        <input
-            type="text"
-            id="categoria"
-            placeholder="Ex.: Cafeterias"
-        >
+
+        <select id="categoria">
+            <option value="">Selecione uma categoria</option>
+            <option value="Academias">Academias</option>
+            <option value="Cafeterias">Cafeterias</option>
+            <option value="Restaurantes">Restaurantes</option>
+            <option value="Farmácias">Farmácias</option>
+            <option value="Salões de beleza">Salões de beleza</option>
+            <option value="Lojas de roupas">Lojas de roupas</option>
+        </select>
 
         <br><br>
 
-        <label for="localizacao">Localizacao:</label>
-        <input
-            type="text"
-            id="localizacao"
-            placeholder="Ex.: Balneario Camboriu - SC"
-        >
+        <label for="estado">Estado:</label>
+
+        <select id="estado">
+            <option value="">Carregando estados...</option>
+        </select>
+
+        <br><br>
+
+        <label for="municipio">Município:</label>
+
+        <select id="municipio" disabled>
+            <option value="">Selecione primeiro um estado</option>
+        </select>
 
         <br><br>
 
