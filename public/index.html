@@ -1,36 +1,56 @@
 
 <!DOCTYPE html>
 <html lang="pt-BR">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Search Enterprises</title>
 </head>
+
 <body>
 
     <h1>Search Enterprises</h1>
 
-    <p>Sistema de pesquisa de empresas e análise de presença online.</p>
+    <p>Sistema de pesquisa de empresas e analise de presenca online.</p>
 
-    <p id="status">Verificando servidor...</p>
+    <section>
+        <h2>Pesquisar empresas</h2>
 
-    <script>
-        async function verificarServidor() {
-            try {
-                const resposta = await fetch("/api/status");
-                const dados = await resposta.json();
+        <label for="categoria">Categoria:</label>
+        <input
+            type="text"
+            id="categoria"
+            placeholder="Ex.: Cafeterias"
+        >
 
-                document.getElementById("status").textContent =
-                    dados.mensagem;
+        <br><br>
 
-            } catch (erro) {
-                document.getElementById("status").textContent =
-                    "Erro ao conectar com o servidor.";
-            }
-        }
+        <label for="localizacao">Localizacao:</label>
+        <input
+            type="text"
+            id="localizacao"
+            placeholder="Ex.: Balneario Camboriu - SC"
+        >
 
-        verificarServidor();
-    </script>
+        <br><br>
+
+        <button onclick="pesquisarEmpresas()">
+            Pesquisar
+        </button>
+    </section>
+
+    <section>
+        <h2>Resultados da pesquisa</h2>
+
+        <div id="resultados">
+            Os resultados aparecerao aqui.
+        </div>
+    </section>
+
+    <script src="js/app.js"></script>
 
 </body>
+
 </html>
