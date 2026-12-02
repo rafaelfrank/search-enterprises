@@ -114,28 +114,25 @@ function mostrarCarregando() {
 }
 
 
-// Desenha a lista com as empresas que nao tem site
+// Desenha a lista com as empresas encontradas
 function renderizarResultados(empresas, { categoria, municipio }) {
-    const semSite = empresas;
+    const empresasEncontradas = empresas;
     const nomeCategoria = categoria.toLowerCase();
 
-    if (semSite.length === 0) {
+    if (empresasEncontradas.length === 0) {
         resumo.textContent = "";
         resultados.innerHTML = `
             <div class="vazio">
-                <p class="vazio__titulo">Nenhuma empresa sem site encontrada.</p>
-                <p>${empresas.length > 0
-                    ? `As ${empresas.length} empresas de ${escaparHTML(nomeCategoria)} encontradas em ${escaparHTML(municipio)} já têm site.`
-                    : `A busca não encontrou empresas de ${escaparHTML(nomeCategoria)} em ${escaparHTML(municipio)}.`}
-                    Tente outra categoria ou outra cidade.</p>
+                <p class="vazio__titulo">Nenhuma empresa encontrada.</p>
+                <p>A busca não encontrou empresas de ${escaparHTML(nomeCategoria)} em ${escaparHTML(municipio)}. Tente outra categoria ou outra cidade.</p>
             </div>
         `;
         return;
     }
 
-    resumo.innerHTML = `<strong>${semSite.length} ${semSite.length === 1 ? "empresa" : "empresas"}</strong> de ${escaparHTML(nomeCategoria)} sem site em ${escaparHTML(municipio)}.`;
+    resumo.innerHTML = `<strong>${empresasEncontradas.length} ${empresasEncontradas.length === 1 ? "empresa" : "empresas"}</strong> de ${escaparHTML(nomeCategoria)} encontradas em ${escaparHTML(municipio)}.`;
 
-    const itens = semSite.map((empresa) => {
+    const itens = empresasEncontradas.map((empresa) => {
         const telefoneLink = empresa.telefone
             ? empresa.telefone.replace(/[^\d+]/g, "")
             : "";
@@ -148,6 +145,11 @@ function renderizarResultados(empresas, { categoria, municipio }) {
                 <h3 class="empresa__nome">${escaparHTML(empresa.nome)}</h3>
                 <p class="empresa__endereco">${escaparHTML(empresa.endereco)}</p>
                 <ul class="empresa__contatos">
+                    <li>
+                        ${empresa.site
+                            ? `Site: <a href="${escaparHTML(empresa.site)}" target="_blank" rel="noopener noreferrer">Acessar site</a>`
+                            : "Site: Não cadastrado"}
+                    </li>
                     <li>
                         ${empresa.telefone
                             ? `<a href="tel:${escaparHTML(telefoneLink)}">${escaparHTML(empresa.telefone)}</a>`
