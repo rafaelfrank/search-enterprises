@@ -116,7 +116,7 @@ function mostrarCarregando() {
 
 // Desenha a lista com as empresas que nao tem site
 function renderizarResultados(empresas, { categoria, municipio }) {
-    const semSite = empresas.filter((empresa) => !empresa.site);
+    const semSite = empresas;
     const nomeCategoria = categoria.toLowerCase();
 
     if (semSite.length === 0) {
