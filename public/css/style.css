@@ -1,0 +1,446 @@
+:root {
+    /* Cores */
+    --fundo: #EDF0F3;
+    --papel: #FFFFFF;
+    --tinta: #1B2632;
+    --tinta-suave: #556271;
+    --linha: #C8D0D9;
+    --linha-forte: #8D99A6;
+    --grifo: #FFD84D;
+    --site: #0E6B66;
+    --erro: #B3261E;
+
+    /* Tipografia (escala ~1.25) */
+    --fonte: "Schibsted Grotesk", "Segoe UI", system-ui, -apple-system, sans-serif;
+    --t-pequeno: 0.875rem;
+    --t-base: 1rem;
+    --t-medio: 1.25rem;
+    --t-titulo: clamp(1.75rem, 1.3rem + 1.8vw, 2.5rem);
+
+    /* Espaços */
+    --e-1: 0.25rem;
+    --e-2: 0.5rem;
+    --e-3: 0.75rem;
+    --e-4: 1rem;
+    --e-5: 1.5rem;
+    --e-6: 2.5rem;
+    --e-7: 4rem;
+
+    --largura: 68rem;
+    --raio: 6px;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    -webkit-text-size-adjust: 100%;
+}
+
+body {
+    margin: 0;
+    font-family: var(--fonte);
+    font-size: var(--t-base);
+    line-height: 1.5;
+    color: var(--tinta);
+    background: var(--fundo);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+main {
+    flex: 1;
+}
+
+a {
+    color: inherit;
+}
+
+:focus-visible {
+    outline: 3px solid var(--tinta);
+    outline-offset: 3px;
+}
+
+.visualmente-oculto {
+    position: absolute !important;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+.container {
+    width: 100%;
+    max-width: var(--largura);
+    margin-inline: auto;
+    padding-inline: var(--e-5);
+}
+
+/* ---------- Topo ---------- */
+
+.topo {
+    border-bottom: 1px solid var(--linha);
+}
+
+.topo__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--e-4);
+    min-height: 3.75rem;
+}
+
+.marca {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--e-2);
+    font-weight: 800;
+    font-size: var(--t-base);
+    letter-spacing: -0.01em;
+    text-decoration: none;
+}
+
+/* Ícone: um traço de marca-texto */
+.marca__icone {
+    width: 1.375rem;
+    height: 0.625rem;
+    background: var(--grifo);
+    border-radius: 2px 5px 3px 6px;
+    transform: rotate(-8deg);
+    box-shadow: inset 0 0 0 1px rgba(27, 38, 50, 0.15);
+}
+
+.topo__descricao {
+    margin: 0;
+    font-size: var(--t-pequeno);
+    color: var(--tinta-suave);
+}
+
+/* ---------- Busca ---------- */
+
+.busca {
+    padding-block: var(--e-7) var(--e-6);
+}
+
+.busca__titulo {
+    margin: 0 0 var(--e-5);
+    font-size: var(--t-titulo);
+    font-weight: 800;
+    line-height: 1.15;
+    letter-spacing: -0.025em;
+}
+
+.busca__form {
+    margin: 0;
+}
+
+.campos {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) auto;
+    gap: var(--e-4);
+    align-items: end;
+}
+
+.campo {
+    display: flex;
+    flex-direction: column;
+    gap: var(--e-2);
+    min-width: 0;
+}
+
+.campo label {
+    font-size: var(--t-pequeno);
+    font-weight: 600;
+}
+
+.campo select {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 100%;
+    height: 3rem;
+    padding: 0 2.5rem 0 var(--e-4);
+    font: inherit;
+    color: var(--tinta);
+    background-color: var(--papel);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%231B2632' stroke-width='1.6'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 1rem center;
+    background-size: 0.75rem;
+    border: 1px solid var(--linha-forte);
+    border-radius: var(--raio);
+    cursor: pointer;
+    text-overflow: ellipsis;
+}
+
+.campo select:hover:not(:disabled) {
+    border-color: var(--tinta);
+}
+
+.campo select:focus-visible {
+    outline: 3px solid var(--tinta);
+    outline-offset: 1px;
+}
+
+.campo select:invalid {
+    color: var(--tinta-suave);
+}
+
+.campo select:disabled {
+    cursor: not-allowed;
+    color: var(--linha-forte);
+    background-color: transparent;
+    border-color: var(--linha);
+}
+
+.botao {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 3rem;
+    gap: var(--e-2);
+    padding: 0.85rem 1.5rem;
+    font: inherit;
+    font-weight: 600;
+    color: var(--papel);
+    background: var(--tinta);
+    border: 0;
+    border-radius: var(--raio);
+    cursor: pointer;
+    transition: transform 0.1s ease, background-color 0.15s ease;
+}
+
+.botao:hover {
+    background: #2C3A49;
+}
+
+.botao:active {
+    transform: translateY(1px);
+}
+
+.botao:disabled {
+    cursor: progress;
+    background: var(--tinta-suave);
+}
+
+.aviso {
+    margin: var(--e-3) 0 0;
+    font-size: var(--t-pequeno);
+    font-weight: 500;
+    color: var(--erro);
+}
+
+/* ---------- Resultados ---------- */
+
+.resultados {
+    padding-bottom: var(--e-7);
+}
+
+.resultados__cabecalho {
+    padding-top: var(--e-5);
+    border-top: 2px solid var(--tinta);
+}
+
+.resultados__titulo {
+    margin: 0;
+    font-size: var(--t-medio);
+    font-weight: 800;
+    letter-spacing: -0.01em;
+}
+
+.resumo {
+    margin: var(--e-4) 0 0;
+    max-width: 62ch;
+    color: var(--tinta-suave);
+}
+
+.resumo:empty {
+    display: none;
+}
+
+.resumo strong {
+    color: var(--tinta);
+}
+
+.lista-area {
+    margin-top: var(--e-5);
+}
+
+/* Lista de empresas */
+
+.lista {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    background: var(--papel);
+    border: 1px solid var(--linha);
+    border-radius: var(--raio);
+}
+
+.empresa {
+    padding: var(--e-4) var(--e-5);
+}
+
+.empresa + .empresa {
+    border-top: 1px solid var(--linha);
+}
+
+.empresa__nome {
+    margin: 0;
+    font-size: 1.125rem;
+    font-weight: 600;
+    line-height: 1.35;
+    letter-spacing: -0.01em;
+}
+
+.empresa__endereco {
+    margin: var(--e-1) 0 0;
+    max-width: 60ch;
+    font-size: var(--t-pequeno);
+    color: var(--tinta-suave);
+}
+
+.empresa__contatos {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--e-1) var(--e-4);
+    margin: var(--e-2) 0 0;
+    padding: 0;
+    list-style: none;
+    font-size: var(--t-pequeno);
+}
+
+.empresa__contatos a {
+    font-weight: 500;
+    text-decoration-color: var(--linha-forte);
+    text-underline-offset: 0.2em;
+}
+
+.empresa__contatos a:hover {
+    text-decoration-color: currentColor;
+}
+
+.empresa__sem-telefone {
+    color: var(--linha-forte);
+}
+
+/* Estados vazio / carregando / erro */
+
+.vazio {
+    padding: var(--e-6) var(--e-5);
+    color: var(--tinta-suave);
+    border: 1px dashed var(--linha-forte);
+    border-radius: var(--raio);
+}
+
+.vazio p {
+    margin: 0;
+    max-width: 60ch;
+}
+
+.vazio p + p {
+    margin-top: var(--e-2);
+}
+
+.vazio__titulo {
+    font-size: var(--t-medio);
+    font-weight: 500;
+    color: var(--tinta);
+}
+
+.vazio--erro {
+    border-color: var(--erro);
+    border-style: solid;
+}
+
+.vazio--erro .vazio__titulo {
+    color: var(--erro);
+}
+
+.carregando .empresa__nome,
+.carregando .empresa__endereco {
+    background: var(--fundo);
+    border-radius: 3px;
+    color: transparent;
+}
+
+.carregando .empresa__nome {
+    width: 40%;
+    height: 1.2em;
+}
+
+.carregando .empresa__endereco {
+    width: 65%;
+    height: 0.9em;
+    margin-top: var(--e-2);
+}
+
+.carregando .empresa:nth-child(2) .empresa__nome { width: 28%; }
+.carregando .empresa:nth-child(3) .empresa__nome { width: 50%; }
+.carregando .empresa:nth-child(2) .empresa__endereco { width: 55%; }
+
+@media (prefers-reduced-motion: no-preference) {
+    .carregando .lista {
+        animation: pulsar 1.2s ease-in-out infinite;
+    }
+}
+
+@keyframes pulsar {
+    50% {
+        opacity: 0.55;
+    }
+}
+
+/* ---------- Rodapé ---------- */
+
+.rodape {
+    border-top: 1px solid var(--linha);
+    padding-block: var(--e-5);
+    font-size: var(--t-pequeno);
+    color: var(--tinta-suave);
+}
+
+.rodape p {
+    margin: 0;
+}
+
+/* ---------- Responsivo ---------- */
+
+@media (max-width: 56rem) {
+    .campos {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .botao {
+        grid-column: 1 / -1;
+    }
+}
+
+@media (max-width: 40rem) {
+    .container {
+        padding-inline: var(--e-4);
+    }
+
+    .topo__descricao {
+        display: none;
+    }
+
+    .busca {
+        padding-block: var(--e-6) var(--e-5);
+    }
+
+    .campos {
+        grid-template-columns: 1fr;
+    }
+
+    .empresa {
+        padding: var(--e-4);
+    }
+}
